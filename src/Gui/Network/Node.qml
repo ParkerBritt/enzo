@@ -16,11 +16,13 @@ Item {
     x: modelX - width / 2
     y: modelY - height / 2
 
+    // The node type's colour, which tints the type label.
     property color categoryColor: "transparent"
-    readonly property bool hasCategory: categoryColor.a > 0
 
-    // The width of the category strip on the card's left edge.
-    readonly property real stripWidth: 3.5
+    // How strongly the node type's colour tints the type label.
+    readonly property real typeLabelTint: 0.45
+    readonly property color typeLabelTintColor: Qt.alpha(categoryColor, categoryColor.a * typeLabelTint)
+    readonly property color typeLabelColor: Qt.tint(Theme.var.textLabel, typeLabelTintColor)
 
     property color fillColor: Theme.node.bodyColor
     property color borderColor: Theme.node.borderColor
@@ -118,29 +120,11 @@ Item {
             shadowVerticalOffset: 3
         }
 
-        // Draws the color strip, or the whole card when the node has no category.
+        // Main shape
         Rectangle {
             id: nodeShape
             anchors.fill: parent
-            color: root.hasCategory ? root.categoryColor : root.fillColor
-            radius: root.radius
-            antialiasing: true
-        }
-        // Draws the body right of the category strip.
-        Rectangle {
-            visible: root.hasCategory
-            x: root.stripWidth
-            width: parent.width - x
-            height: parent.height
             color: root.fillColor
-            topRightRadius: root.radius
-            bottomRightRadius: root.radius
-            antialiasing: true
-        }
-        // Draws the card's border.
-        Rectangle {
-            anchors.fill: parent
-            color: "transparent"
             radius: root.radius
             antialiasing: true
             border.pixelAligned: false
@@ -197,10 +181,10 @@ Item {
         }
 
         VectorImage {
-            width: 14
-            height: 14
+            width: 18
+            height: 18
             anchors.verticalCenter: parent.verticalCenter
-            x: root.hasCategory ? 10 : 8
+            x: 5
             preferredRendererType: VectorImage.CurveRenderer
             fillMode: VectorImage.PreserveAspectFit
             source: root.iconUrl
@@ -214,7 +198,7 @@ Item {
             Text {
                 width: parent.width
                 text: root.typeLabel
-                color: Theme.var.textLabel
+                color: root.typeLabelColor
                 font.pointSize: 3.5
                 elide: Text.ElideRight
             }

@@ -15,7 +15,7 @@ implementation:
   constructor: duplicate
 
 icon: icon.svg
-color: "#b07ce8" # Scene
+color: "#e879f9" # Scene
 
 parameters:
   - name: selection

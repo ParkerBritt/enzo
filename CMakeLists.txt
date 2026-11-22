@@ -561,7 +561,7 @@ if(ENZO_BUILD_TESTS)
         src/Gui/Spreadsheet/AttributeTableModel.cpp
     )
     set_target_properties(${TestExec} PROPERTIES AUTOMOC ON)
-    target_link_libraries(${TestExec} PRIVATE enzoEngine enzoGraphics Qt6::Core Catch2::Catch2WithMain)
+    target_link_libraries(${TestExec} PRIVATE enzoEngine enzoGraphics Qt6::Core Qt6::Gui Catch2::Catch2WithMain)
     target_include_directories(${TestExec} PRIVATE src)
 
     # Stage the test binary next to daslib so daslang resolves its standard

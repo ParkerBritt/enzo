@@ -16,6 +16,6 @@ implementation:
   constructor: merge
 
 icon: icon.svg
-color: "#b07ce8" # Scene
+color: "#e879f9" # Scene
 
 parameters: []

@@ -16,7 +16,7 @@ implementation:
   constructor: cellFracture
 
 icon: icon.svg
-color: "#4f9bea" # Model
+color: "#3b82f6" # Model
 
 parameters:
   - name: pieceAttribute

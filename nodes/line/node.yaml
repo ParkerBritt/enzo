@@ -13,7 +13,7 @@ implementation:
   constructor: line
 
 icon: icon.svg
-color: "#6fbf73" # Create
+color: "#4ade80" # Create
 
 parameters:
   - name: placement_divider

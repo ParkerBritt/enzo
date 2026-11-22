@@ -15,7 +15,7 @@ implementation:
   constructor: delete
 
 icon: icon.svg
-color: "#e06c75" # Group
+color: "#f43f5e" # Group
 
 parameters:
   - name: selection
