@@ -17,6 +17,7 @@ implementation:
   constructor: sweep
 
 icon: icon.svg
+color: "#3b82f6" # Model
 
 parameters:
   - name: profile_divider

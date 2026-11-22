@@ -15,6 +15,7 @@ implementation:
   constructor: transform
 
 icon: icon.svg
+color: "#fb923c" # Deform
 
 parameters:
   - name: selection

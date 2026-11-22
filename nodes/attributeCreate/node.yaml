@@ -15,6 +15,7 @@ implementation:
   constructor: attributeCreate
 
 icon: icon.svg
+color: "#facc15" # Attribute
 
 parameters:
   - name: selection

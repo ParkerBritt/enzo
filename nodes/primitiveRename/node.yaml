@@ -15,6 +15,7 @@ implementation:
   constructor: primitiveRename
 
 icon: icon.svg
+color: "#e879f9" # Scene
 
 parameters:
   - name: path

@@ -13,6 +13,7 @@ implementation:
   constructor: camera
 
 icon: icon.svg
+color: "#e879f9" # Scene
 
 parameters:
   - name: transform

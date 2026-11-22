@@ -15,6 +15,7 @@ implementation:
   constructor: script
 
 icon: icon.svg
+color: "#facc15" # Attribute
 
 parameters:
   - name: code

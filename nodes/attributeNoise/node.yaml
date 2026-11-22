@@ -15,6 +15,7 @@ implementation:
   constructor: attributeNoise
 
 icon: icon.svg
+color: "#facc15" # Attribute
 
 parameters:
   - name: attribute_divider
