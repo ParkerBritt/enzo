@@ -86,7 +86,6 @@ floatT prm::Parameter::evalFloat(unsigned int index, String& error) const
         const bool runSuccessful =
             expr::ExpressionEngine::instance()
                 .evalFloat(*expressions_[index], context.get(), result, error);
-        if (context) submitExpressionDependencies_(*context, index);
         if (!runSuccessful) return 0;
         return clampToRange_(result, index);
     }
@@ -122,7 +121,6 @@ intT prm::Parameter::evalInt(unsigned int index, String& error) const
         intT result = 0;
         const bool runSuccessful = expr::ExpressionEngine::instance()
                                        .evalInt(*expressions_[index], context.get(), result, error);
-        if (context) submitExpressionDependencies_(*context, index);
         if (!runSuccessful) return 0;
         return clampToRange_(result, index);
     }
@@ -154,7 +152,6 @@ String prm::Parameter::evalString(unsigned int index, String& error) const
         const bool runSuccessful =
             expr::ExpressionEngine::instance()
                 .evalString(*expressions_[index], context.get(), result, error);
-        if (context) submitExpressionDependencies_(*context, index);
         if (!runSuccessful) return String();
         return result;
     }

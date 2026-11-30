@@ -35,20 +35,13 @@ bool nt::CookContext::hasInput(unsigned int inputIndex)
 
 unsigned int nt::CookContext::getInputCount() { return networkManager_.getInputCount(nodeId_); }
 
-void nt::CookContext::recordTimeDependency_() const
-{
-    networkManager_.graph().setTimeDependent(nt::Unit{nodeId_}, true);
-}
-
 floatT nt::CookContext::getFrame() const
 {
-    recordTimeDependency_();
     return networkManager_.getFrame();
 }
 
 floatT nt::CookContext::getTime() const
 {
-    recordTimeDependency_();
     return networkManager_.getTime();
 }
 

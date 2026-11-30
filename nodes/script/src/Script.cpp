@@ -109,13 +109,10 @@ void Script::cook()
     }
 
     // Shares one context across the cook, so a parameter the script reads is
-    // evaluated and recorded as a dependency once.
+    // evaluated once.
     script::ScriptContext context(getNodeId(), *input);
     error = runOverPoints(*script, context, output);
 
-    // Records what the script read even when it failed, so changing one of those
-    // parameters cooks the node again.
-    expr::submitExpressionDependencies(context);
     for (const String& warning : context.getWarnings()) throwWarning(warning);
 
     if (!error.empty())

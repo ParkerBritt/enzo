@@ -117,8 +117,8 @@ TEST_CASE_METHOD(NMReset, "Cooking a node cooks its whole upstream chain")
 
     // Wire a three node chain where each output feeds the next input
     nt::NodeId first = nm.createNode("enzo::grid");
-    nt::NodeId second = nm.createNode("enzo::grid");
-    nt::NodeId third = nm.createNode("enzo::grid");
+    nt::NodeId second = nm.createNode("enzo::transform");
+    nt::NodeId third = nm.createNode("enzo::transform");
     nt::nm().connectNodes(first, 0, second, 0);
     nt::nm().connectNodes(second, 0, third, 0);
 

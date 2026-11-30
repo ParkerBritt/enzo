@@ -185,7 +185,6 @@ void nt::NetworkManager::setFrame(floatT frame)
 
     frame_ = clamped;
     frameChanged(frame_);
-    dirtyTimeDependents_();
 }
 
 void nt::NetworkManager::setStartFrame(intT frame)
@@ -326,20 +325,11 @@ void nt::NetworkManager::clear()
 
 void nt::NetworkManager::cook(nt::NodeId nodeId)
 {
-    std::vector<nt::NodeId> cookOrder = graph().getCookOrder(nodeId);
+    nt::Node& node = getNode(nodeId);
+    if (!node.isDirty()) return;
 
-    for (nt::NodeId cookNodeId : cookOrder)
-    {
-        nt::Node& node = getNode(cookNodeId);
-        if (node.isDirty())
-        {
-            // Drops the last time read, so the cook records one only if it reads it again
-            graph().setTimeDependent(nt::Unit{cookNodeId}, false);
-
-            nt::CookContext context(cookNodeId, *this);
-            node.cook(context);
-        }
-    }
+    nt::CookContext context(nodeId, *this);
+    node.cook(context);
 }
 
 unsigned int nt::NetworkManager::getInputCount(NodeId nodeId)
@@ -462,24 +452,6 @@ void nt::NetworkManager::moveInput(const nt::NodeLink& nodeLink, unsigned int in
 
 std::optional<nt::NodeId> nt::NetworkManager::getDisplayNode() { return displayNode_; }
 
-void nt::NetworkManager::dirtyUnits_(const std::vector<nt::Unit>& units)
-{
-    for (const nt::Unit& unit : units)
-    {
-        nt::Node& node = getNode(unit.nodeId);
-        node.dirtyNode(false);
-        if (unit.isParameter()) node.parameterChanged(unit.parm);
-    }
-}
-
-void nt::NetworkManager::dirtyTimeDependents_()
-{
-    // Holds one lock around the whole set, so the cook runs once for all of them
-    auto updateLock = lockUpdates();
-
-    dirtyUnits_(graph().getTimeDependents());
-}
-
 void nt::NetworkManager::onNodeDirtied(nt::NodeId nodeId, bool dirtyDependents)
 {
     // Holds updates until every dependent is dirty, so the network cooks once
@@ -487,8 +459,8 @@ void nt::NetworkManager::onNodeDirtied(nt::NodeId nodeId, bool dirtyDependents)
 
     if (dirtyDependents)
     {
-        const auto dependents = graph().getDependents(nt::Unit{nodeId});
-        dirtyUnits_(dependents);
+        for (const nt::Unit& dependent : graph().getDependents(nt::Unit{nodeId}))
+            getNode(dependent.nodeId).dirtyNode(false);
     }
 
     if (!nt::UpdateLock::isUpdateHeld())

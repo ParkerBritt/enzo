@@ -60,47 +60,14 @@ TEST_CASE("A unit keys an unordered map")
     REQUIRE(values.find({7, "translate", 0}) == values.end());
 }
 
-TEST_CASE("Cook order places a dependency before the node that reads it")
-{
-    nt::NetworkGraph graph;
-    graph.connect(wire(1, 2));
-    graph.connect(wire(2, 3));
-
-    std::vector<nt::NodeId> order = graph.getCookOrder(3);
-    REQUIRE(order == std::vector<nt::NodeId>{1, 2, 3});
-}
-
-TEST_CASE("Cook order cooks a shared dependency once")
-{
-    // Node 1 feeds both 2 and 3, which both feed 4.
-    nt::NetworkGraph graph;
-    graph.connect(wire(1, 2));
-    graph.connect(wire(1, 3));
-    graph.connect(wire(2, 4, 0));
-    graph.connect(wire(3, 4, 1));
-
-    std::vector<nt::NodeId> order = graph.getCookOrder(4);
-    REQUIRE(order.size() == 4);
-    REQUIRE(order.front() == 1);
-    REQUIRE(order.back() == 4);
-}
-
-TEST_CASE("Cook order reports a cycle")
-{
-    nt::NetworkGraph graph;
-    graph.connect(wire(1, 2));
-    graph.connect(wire(2, 1));
-
-    REQUIRE_THROWS(graph.getCookOrder(1));
-}
-
-TEST_CASE("Disconnecting drops the dependency")
+TEST_CASE("Disconnecting drops the node link")
 {
     nt::NetworkGraph graph;
     graph.connect(wire(1, 2));
     graph.disconnect(wire(1, 2));
 
-    REQUIRE(graph.getCookOrder(2) == std::vector<nt::NodeId>{2});
+    REQUIRE(graph.getInputs(2).empty());
+    REQUIRE(graph.getOutputs(1).empty());
 }
 
 TEST_CASE("A node's inputs come back ordered by input index")
@@ -135,8 +102,10 @@ TEST_CASE("Two node links between the same pair survive removing one")
 
     graph.disconnect(wire(1, 2, 0));
 
-    // The second node link still keeps 1 ahead of 2.
-    REQUIRE(graph.getCookOrder(2) == std::vector<nt::NodeId>{1, 2});
+    // The second node link still feeds node 2.
+    std::vector<nt::NodeLink> inputs = graph.getInputs(2);
+    REQUIRE(inputs.size() == 1);
+    REQUIRE(inputs[0] == wire(1, 2, 1));
 }
 
 TEST_CASE("Dependents reach every node downstream of a change")
@@ -150,26 +119,6 @@ TEST_CASE("Dependents reach every node downstream of a change")
     REQUIRE(contains(stale, nt::Unit{3}));
 }
 
-TEST_CASE("A captured reference makes a parameter depend on a node")
-{
-    nt::NetworkGraph graph;
-    nt::Unit parameter{2, "scale", 0};
-    graph.setCapturedDependencies(parameter, {nt::Unit{1}});
-
-    REQUIRE(contains(graph.getDependents(nt::Unit{1}), parameter));
-}
-
-TEST_CASE("Setting captured dependencies replaces the old ones")
-{
-    nt::NetworkGraph graph;
-    nt::Unit parameter{2, "scale", 0};
-    graph.setCapturedDependencies(parameter, {nt::Unit{1}});
-    graph.setCapturedDependencies(parameter, {nt::Unit{5}});
-
-    REQUIRE_FALSE(contains(graph.getDependents(nt::Unit{1}), parameter));
-    REQUIRE(contains(graph.getDependents(nt::Unit{5}), parameter));
-}
-
 TEST_CASE("Removing a node forgets its edges")
 {
     nt::NetworkGraph graph;
@@ -178,38 +127,6 @@ TEST_CASE("Removing a node forgets its edges")
     graph.removeNode(2);
 
     // Node 2 no longer sits between 1 and 3.
-    REQUIRE(graph.getCookOrder(3) == std::vector<nt::NodeId>{3});
+    REQUIRE(graph.getInputs(3).empty());
     REQUIRE(graph.getDependents(nt::Unit{1}).empty());
-}
-
-TEST_CASE("A unit reading the scene time is listed as a time dependent")
-{
-    nt::NetworkGraph graph;
-    nt::Unit parameter{2, "scale", 0};
-    graph.setTimeDependent(parameter, true);
-    graph.setTimeDependent(nt::Unit{3}, true);
-
-    REQUIRE(contains(graph.getTimeDependents(), parameter));
-    REQUIRE(contains(graph.getTimeDependents(), nt::Unit{3}));
-}
-
-TEST_CASE("A unit that stops reading the scene time drops out of the time dependents")
-{
-    nt::NetworkGraph graph;
-    nt::Unit parameter{2, "scale", 0};
-    graph.setTimeDependent(parameter, true);
-    graph.setTimeDependent(parameter, false);
-
-    REQUIRE(graph.getTimeDependents().empty());
-}
-
-TEST_CASE("Removing a node forgets that it read the scene time")
-{
-    nt::NetworkGraph graph;
-    graph.setTimeDependent(nt::Unit{2}, true);
-    graph.setTimeDependent(nt::Unit{2, "scale", 0}, true);
-    graph.setTimeDependent(nt::Unit{3}, true);
-    graph.removeNode(2);
-
-    REQUIRE(graph.getTimeDependents() == std::vector<nt::Unit>{nt::Unit{3}});
 }

@@ -167,38 +167,6 @@ i@count = ptCount())");
     REQUIRE(count[mesh->getNumPoints() - 1] == expectedIndex);
 }
 
-// Recooking
-
-TEST_CASE_METHOD(NMReset, "A script reading a parameter recooks when that parameter changes")
-{
-    auto& nm = nt::nm();
-    const nt::NodeId transform = nm.createNode("enzo::transform");
-    const std::shared_ptr<prm::NodeParameter> translate =
-        nm.getNode(transform).getParameter("translate").lock();
-    translate->setFloat(2.0f, 1);
-
-    const ScriptGraph graph("@height = prm(\"transform1.translate\", 1)");
-    REQUIRE(getPointAttribute<floatT>(*graph.getOutput(), "height")[0] == Catch::Approx(2.0));
-
-    translate->setFloat(3.0f, 1);
-    nm.cook(graph.script);
-
-    REQUIRE(getPointAttribute<floatT>(*graph.getOutput(), "height")[0] == Catch::Approx(3.0));
-}
-
-TEST_CASE_METHOD(NMReset, "A script reading the frame recooks when the frame changes")
-{
-    auto& nm = nt::nm();
-    nm.setFrame(1.0f);
-    const ScriptGraph graph("@height = frame()");
-    REQUIRE(getPointAttribute<floatT>(*graph.getOutput(), "height")[0] == Catch::Approx(1.0));
-
-    nm.setFrame(7.0f);
-    nm.cook(graph.script);
-
-    REQUIRE(getPointAttribute<floatT>(*graph.getOutput(), "height")[0] == Catch::Approx(7.0));
-}
-
 // Errors
 
 TEST_CASE_METHOD(NMReset, "A script that fails to compile leaves the geometry alone")

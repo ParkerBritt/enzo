@@ -20,9 +20,8 @@ namespace enzo::expr {
  * Parameter functions like prm() take a path that may be relative, so they need
  * to know which node the expression belongs to.
  *
- * It also keeps track of dependencies, like other parameters. Once all the
- * dependencies are known they are passed to the network graph at once, so it can
- * use them for tracking updates.
+ * It also records what the evaluation read, the nodes behind each parameter and
+ * whether it read the scene time.
  */
 class ExpressionContext
 {
@@ -68,9 +67,6 @@ class ExpressionContext
     mutable std::vector<nt::Unit> expressionDependencies_;
     mutable std::atomic<bool> readsTime_ = false;
 };
-
-/// @brief Records everything an expression read as dependencies of the node that ran it.
-void submitExpressionDependencies(const ExpressionContext& context);
 
 extern template std::optional<floatT>
 ExpressionContext::readParameter<floatT>(const String&, unsigned int) const;

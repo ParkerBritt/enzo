@@ -15,14 +15,4 @@ std::unique_ptr<expr::ExpressionContext> prm::NodeParameter::makeExpressionConte
     return std::make_unique<expr::ExpressionContext>(nodeId_);
 }
 
-void prm::NodeParameter::submitExpressionDependencies_(
-    const expr::ExpressionContext& context,
-    unsigned int index
-) const
-{
-    const nt::Unit unit{nodeId_, getName(), index};
-    nt::nm().graph().setCapturedDependencies(unit, context.getExpressionDependencies());
-    nt::nm().graph().setTimeDependent(unit, context.dependsOnTime());
-}
-
 } // namespace enzo

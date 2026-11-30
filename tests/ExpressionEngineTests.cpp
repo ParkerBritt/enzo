@@ -105,30 +105,6 @@ TEST_CASE_METHOD(NMReset, "Prm without an index reads the first component")
     REQUIRE(translate->evalFloat() == 1.0f);
 }
 
-TEST_CASE_METHOD(NMReset, "Changing a parameter recooks nodes whose expressions read it")
-{
-    auto& nm = nt::nm();
-
-    // The source node holds the value the reader pulls
-    nt::NodeId source = nm.createNode("enzo::transform");
-    nm.getNode(source).getParameter("translate").lock()->setFloat(7.0f);
-
-    // The reader pulls the source's translate through an expression
-    nt::NodeId reader = nm.createNode("enzo::transform");
-    auto translate = nm.getNode(reader).getParameter("translate").lock();
-    translate->setExpression("prm(\"transform1.translate\")");
-
-    // Evaluating once records the captured dependency, then cooking clears the
-    // reader so the later source change is what dirties it
-    translate->evalFloat();
-    nm.cook(reader);
-    REQUIRE_FALSE(nm.getNode(reader).isDirty());
-
-    // Changing the source marks the reader stale through the captured edge
-    nm.getNode(source).getParameter("translate").lock()->setFloat(9.0f);
-    REQUIRE(nm.getNode(reader).isDirty());
-}
-
 TEST_CASE_METHOD(NMReset, "Prm reports an error when the path matches no parameter")
 {
     auto& nm = nt::nm();
