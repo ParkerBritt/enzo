@@ -47,32 +47,6 @@
   Ever wanted to copy cameras to points, control a lights brightness with attribute noise, or see and modify every voxel's value in a spreadsheet?
 </div>
 
-## Dependencies
-```
-cmake
-ninja-build
-gcc-c++
-boost-devel
-eigen3-devel
-tbb-devel
-cgal-devel
-polyclipping2-devel
-glm-devel
-qt6-qtbase-devel
-qt6-qttools-devel
-qt6-qtsvg-devel
-qt6-qtshadertools-devel
-qt6-qtwayland-devel
-manifold-devel
-argparse-devel
-```
-
-### installed with daslang
-```
-flex
-bison
-```
-
 
 ## Documentation
 Doxygen documentation is generated automatically and can be accessed [here.](https://parkerbritt.github.io/enzo/)
