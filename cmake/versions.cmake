@@ -62,11 +62,11 @@ set(ENZO_DILIGENT_TOOLS_COMMIT 9b278406f118e059f17a8cd5616254c6d1eee237)
 set(ENZO_DILIGENT_FX_REPOSITORY https://github.com/DiligentGraphics/DiligentFX.git)
 set(ENZO_DILIGENT_FX_COMMIT ce25b71ea71f1d6cdc2eda73ebf01229c7b19cce)
 
-set(ENZO_YAML_CPP_VERSION 0.8.0)
+set(ENZO_YAML_CPP_VERSION 0.9.0)
 set(ENZO_YAML_CPP_URL
-    https://github.com/jbeder/yaml-cpp/archive/refs/tags/${ENZO_YAML_CPP_VERSION}.tar.gz)
+    https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-${ENZO_YAML_CPP_VERSION}.tar.gz)
 set(ENZO_YAML_CPP_SHA256
-    fbe74bbdcee21d656715688706da3c8becfd946d92cd44705cc6098bb23b3a16)
+    25cb043240f828a8c51beb830569634bc7ac603978e0f69d6b63558dadefd49a)
 
 set(ENZO_CATCH2_VERSION 3.8.1)
 set(ENZO_CATCH2_URL
