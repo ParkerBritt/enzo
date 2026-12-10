@@ -8,7 +8,7 @@ namespace enzo::gfx {
 
 namespace {
 
-constexpr int lineCount = 40;
+constexpr int linesEachSide = 20;
 constexpr float lineSpacing = 2.f;
 constexpr float halfLength = 50.f;
 
@@ -16,10 +16,9 @@ constexpr float halfLength = 50.f;
 std::vector<glm::vec3> buildGridVertices()
 {
     std::vector<glm::vec3> vertices;
-    const float firstOffset = -0.5f * (lineCount - 1) * lineSpacing;
-    for (int lineIndex = 0; lineIndex < lineCount; ++lineIndex)
+    for (int lineIndex = -linesEachSide; lineIndex <= linesEachSide; ++lineIndex)
     {
-        const float offset = firstOffset + lineIndex * lineSpacing;
+        const float offset = lineIndex * lineSpacing;
 
         // Runs one line along z and one along x at the same offset.
         vertices.emplace_back(offset, 0.f, -halfLength);
