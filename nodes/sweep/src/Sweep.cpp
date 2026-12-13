@@ -6,8 +6,7 @@
 #include "Engine/Parameter/Ramp.h"
 #include "Engine/Parameter/Template.h"
 #include "Engine/Primitives/Mesh.h"
-#include <Eigen/src/Core/Matrix.h>
-#include <Eigen/src/Geometry/AngleAxis.h>
+#include <Eigen/Geometry>
 #include <cmath>
 #include <numbers>
 #include <span>
