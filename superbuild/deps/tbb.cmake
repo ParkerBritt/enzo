@@ -10,5 +10,6 @@ ExternalProject_Add(tbb
         -DTBB_EXAMPLES:BOOL=OFF
         -DTBB_STRICT:BOOL=OFF
         -DTBBMALLOC_BUILD:BOOL=OFF
+        -DTCM_BUILD:BOOL=OFF
 )
 list(APPEND ENZO_DEPS tbb)

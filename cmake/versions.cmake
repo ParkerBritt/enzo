@@ -7,11 +7,11 @@
 set(ENZO_QT_VERSION 6.10.3)
 set(ENZO_AQTINSTALL_VERSION 3.3.0)
 
-set(ENZO_TBB_VERSION 2022.3.0)
+set(ENZO_TBB_VERSION 2023.2.0)
 set(ENZO_TBB_URL
     https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v${ENZO_TBB_VERSION}.tar.gz)
 set(ENZO_TBB_SHA256
-    01598a46c1162c27253a0de0236f520fd8ee8166e9ebb84a4243574f88e6e50a)
+    80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c)
 
 # The cmake archive, which carries every library's sources already checked out.
 # The plain boost archive expects the b2 bootstrap instead.
