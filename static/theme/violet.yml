@@ -1,0 +1,50 @@
+# The purple-accented theme Enzo used to ship as its default. It carries only
+# the values it changes and falls back to the default theme for the rest.
+
+name: Violet
+
+variables:
+  # Surfaces, darkest to lightest
+  background:    "#0a0a0d"
+  fieldSurface:  "#0d0d11"
+  surfaceHeader: "#101015"
+  surface:       "#141418"
+  surfaceRaised: "#191920"
+
+  # The lightest neutral fill, behind a selected row and on a node body
+  selectedFill:  "#2e2e38"
+
+  # Lines, from the faintest divider to the brightest stroke
+  borderSoft:    "#1d1d25"
+  border:        "#262630"
+  line:          "#3d3d4c"
+  lineBright:    "#59596b"
+
+  # Text, brightest to dimmest
+  textStrong:    "#f6f6f9"
+  text:          "#e7e8ec"
+  textLabel:     "#9a9aa6"
+  textMuted:     "#63636d"
+  textFaint:     "#3a3a42"
+
+  # Accent
+  accentDim:     $accent @ 0.15
+  accentLine:    $accent @ 0.45
+
+  # Fill that marks a value, such as the bar in a slider
+  valueFill:     "#2e2e38"
+
+  # Axes
+  axisX:         "#f5685f"
+  axisY:         "#46c98a"
+  axisXLight:    "#f1857d"
+  axisYLight:    "#7fd3a6"
+
+components:
+  toggle:
+    onColor: $valueFill
+  popup:
+    highlightColor: $accentDim
+  tabMenu:
+    highlightColor:   $accentDim
+    focusBorderColor: $accentLine

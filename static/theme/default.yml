@@ -54,33 +54,33 @@ palette:
 
 variables:
   # Surfaces, darkest to lightest
-  background:    "#0a0a0d"
-  fieldSurface:  "#0d0d11"
-  surfaceHeader: "#101015"
-  surface:       "#141418"
-  surfaceRaised: "#191920"
+  background:    "#141517"
+  fieldSurface:  "#1a1a1d"
+  surfaceHeader: "#1b1c1f"
+  surface:       "#1f1f22"
+  surfaceRaised: "#28282e"
 
   # The lightest neutral fill, behind a selected row and on a node body
-  selectedFill: "#2e2e38"
+  selectedFill: "#3a3a41"
 
   # Dimming over the window behind a dialog
   dialogDim: $background @ 0.5
 
   # Lines, from the faintest divider to the brightest stroke
-  borderSoft: "#1d1d25"
-  border:     "#262630"
-  line:       "#3d3d4c"
-  lineBright: "#59596b"
+  borderSoft: "#26262b"
+  border:     "#38383f"
+  line:       "#45454d"
+  lineBright: "#62626b"
 
   # The dots across the network canvas
   gridDot: $borderSoft
 
   # Text, brightest to dimmest
-  textStrong: "#f6f6f9"
-  text:       "#e7e8ec"
-  textLabel:  "#9a9aa6"
-  textMuted:  "#63636d"
-  textFaint:  "#3a3a42"
+  textStrong: "#ffffff"
+  text:       "#f4f5f8"
+  textLabel:  "#d2d2dc"
+  textMuted:  "#adadb8"
+  textFaint:  "#80808a"
 
   # Fonts
   fontSans: "Public Sans"
@@ -89,11 +89,11 @@ variables:
   # Accent
   accent:       "#8b5cf6"
   accentBright: "#a78bfa"
-  accentDim:    $accent @ 0.15
-  accentLine:   $accent @ 0.45
+  accentDim:    $accent @ 0.35
+  accentLine:   $accent @ 0.8
 
   # Fill that marks a value, such as the bar in a slider
-  valueFill: "#2e2e38"
+  valueFill: "#3a3a41"
 
   # Faint fill behind a chosen option
   chosenFill: $textStrong @ 0.12
@@ -110,11 +110,11 @@ variables:
   success:       "#7CCF7D"
 
   # Axes
-  axisX:      "#f5685f"
-  axisY:      "#46c98a"
+  axisX:      "#ff5a4f"
+  axisY:      "#00e05e"
   axisZ:      "#4ea1ff"
-  axisXLight: "#f1857d"
-  axisYLight: "#7fd3a6"
+  axisXLight: "#ff7a71"
+  axisYLight: "#3fea85"
   axisZLight: "#7fb4f2"
 
   # Flat shading colour of the display geometry
@@ -207,11 +207,11 @@ components:
     # The marker on the current frame
     playheadColor: $accent
   toggle:
-    onColor: $valueFill
+    onColor: $accent
   buttonStrip:
     selectedColor: $chosenFill
   popup:
-    highlightColor: $accentDim
+    highlightColor: "#2e2e34"
   tooltip:
     backgroundColor: $surfaceRaised
     borderColor:     $border
@@ -219,8 +219,8 @@ components:
   primitivesTree:
     selectedRowColor: $selectedFill
   tabMenu:
-    highlightColor:   $accentDim
-    focusBorderColor: $accentLine
+    highlightColor:   $accent
+    focusBorderColor: $accent
   nodePath:
     nameColor:      $textMuted
     separatorColor: $textFaint
