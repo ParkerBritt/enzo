@@ -84,7 +84,7 @@ Item {
             height: headerRow.implicitHeight + panel.verticalMargin * 2
             topLeftRadius: panel.radius
             topRightRadius: panel.radius
-            color: Theme.var.surfaceRaised
+            color: Theme.parameter.headerColor
 
             Row {
                 id: headerRow

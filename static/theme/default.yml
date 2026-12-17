@@ -60,6 +60,11 @@ variables:
   surface:       "#1f1f22"
   surfaceRaised: "#28282e"
 
+  # The parameter panel, its title strip and the fields inside it
+  parameterSurface:       "#1e1e21"
+  parameterHeaderSurface: "#242428"
+  parameterFieldSurface:  "#27272c"
+
   # The lightest neutral fill, behind a selected row and on a node body
   selectedFill: "#3a3a41"
 
@@ -150,9 +155,11 @@ components:
     selectedRowColor: $selectedFill
   parameter:
     # The floating panel container, translucent over the network behind it.
-    panelColor:      $surfaceRaised
+    panelColor:      $parameterSurface
+    # The strip across the top of the panel naming the node.
+    headerColor:     $parameterHeaderSurface
     # The inset fields inside it, such as sliders and text boxes.
-    backgroundColor: $fieldSurface
+    backgroundColor: $parameterFieldSurface
     lineColor:       $border
   slider:
     fillColor: $valueFill
