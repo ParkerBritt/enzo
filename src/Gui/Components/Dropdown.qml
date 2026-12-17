@@ -188,24 +188,11 @@ Item {
             ChoiceLabel {
                 anchors.fill: parent
                 anchors.leftMargin: 10
-                anchors.rightMargin: (rowAction.visible ? rowAction.width + 14 : 10) + (selectionDot.visible ? 14 : 0)
+                anchors.rightMargin: rowAction.visible ? rowAction.width + 14 : 10
                 text: row.modelData
                 icon: root.getLabelIcon(row.index)
                 iconSlot: root.labelIconSlot
                 color: row.index === root.currentIndex ? Theme.var.text : Theme.var.textLabel
-            }
-
-            Rectangle {
-                id: selectionDot
-
-                visible: row.index === root.currentIndex
-                anchors.right: parent.right
-                anchors.rightMargin: 10
-                anchors.verticalCenter: parent.verticalCenter
-                width: 7
-                height: 7
-                radius: 3.5
-                color: Theme.var.accentBright
             }
 
             Rectangle {
@@ -219,7 +206,6 @@ Item {
                 width: actionBody.width + 14
                 height: 22
                 radius: 7
-                // Opaque, so the fill hides the selection dot beneath it.
                 color: actionMouse.containsMouse ? Theme.var.accent : Theme.parameter.backgroundColor
 
                 Behavior on opacity {
