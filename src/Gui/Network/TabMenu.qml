@@ -55,7 +55,7 @@ Popup {
 
     Rectangle {
         id: background
-        color: Theme.var.surface
+        color: Theme.var.surfaceRaised
         border.color: Theme.var.border
         radius: 8
         layer.enabled: true

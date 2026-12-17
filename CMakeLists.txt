@@ -437,6 +437,7 @@ qt_add_resources(${AppExec} "enzoTheme"
     "static/theme/grey.yml"
     "static/theme/tokyo-night.yml"
     "static/theme/catppuccin-mocha.yml"
+    "static/theme/violet.yml"
 )
 
 # A run from a build directory loads QML from here, so edits reload without a
