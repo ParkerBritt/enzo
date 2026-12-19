@@ -38,7 +38,7 @@ jobs:
           dnf install -y \
             gcc-toolset-13 git make patchelf rpm-build file which xz \
             desktop-file-utils \
-            python3 python3-pip \
+            python3 python3-pip python3.12 \
             mesa-libGL-devel mesa-libEGL-devel fontconfig-devel \
             libxkbcommon-x11-devel xcb-util-image-devel xcb-util-keysyms-devel \
             xcb-util-renderutil-devel xcb-util-wm-devel xcb-util-cursor-devel

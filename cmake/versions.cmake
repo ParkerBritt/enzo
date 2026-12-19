@@ -5,7 +5,8 @@
 # Qt is downloaded as an official prebuilt, so it carries a version but no
 # archive.
 set(ENZO_QT_VERSION 6.12.1)
-set(ENZO_AQTINSTALL_VERSION 3.3.0)
+# Pins a commit since no release reads the Qt 6.12 layout for Windows yet.
+set(ENZO_AQTINSTALL_COMMIT 4c759852b1108cc801d8e24979136b895b5155d4)
 
 set(ENZO_TBB_VERSION 2023.2.0)
 set(ENZO_TBB_URL

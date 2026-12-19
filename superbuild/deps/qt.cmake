@@ -31,7 +31,7 @@ ExternalProject_Add(qt
         ${Python3_EXECUTABLE} -m venv ${ENZO_AQT_VENV}
     COMMAND
         ${ENZO_AQT_PYTHON} -m pip install --quiet --disable-pip-version-check
-        aqtinstall==${ENZO_AQTINSTALL_VERSION}
+        https://github.com/miurahr/aqtinstall/archive/${ENZO_AQTINSTALL_COMMIT}.tar.gz
     COMMAND
         ${ENZO_AQT_PYTHON} -m aqt
         --config ${CMAKE_CURRENT_LIST_DIR}/aqt-settings.ini
