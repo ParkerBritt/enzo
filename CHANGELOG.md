@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Light and Reverse nodes.
+- Lighting in the viewport from light primitives.
+- Viewport overlay with wireframe and point toggles and a camera dropdown.
+- Pivot and transform order parameters on the Transform node.
+- Owner parameter on the Attribute Noise node, for adding noise to vertex, face and primitive attributes.
+- Worley noise type on the Attribute Noise node.
+- Button strip parameter style, and icons on dropdown options.
+- Automatic interface scaling, with settings for the scale and animation speed.
+- Violet theme, which keeps the previous default colors.
+
+### Changed
+
+- The viewport now renders with Vulkan instead of OpenGL.
+- Renamed the Path node to Primitive Rename.
+- Renamed the Attach To parameter on the Attribute Create node to Owner.
+- The parameter panel can now be resized from its edges as well as its corner.
+- Dragging a slider no longer cooks the network more often than it can be displayed.
+- Node geometry is now copy on write, improving performance and memory usage.
+- New colors for the default theme.
+
+### Removed
+
+- Super Simplex noise type and Cellular Mode parameter on the Attribute Noise node.
+
+### Fixed
+
+- Crash when viewing the vertices or faces of a primitive that has none, such as a camera.
+- Merging geometry no longer closes open faces.
+
 ## [0.6.0] - 2026-10-05
 
 ### Added
