@@ -16,6 +16,14 @@ Item {
     x: modelX - width / 2
     y: modelY - height / 2
 
+    // The node type's colour, which tints the type label.
+    property color categoryColor: "transparent"
+
+    // How strongly the node type's colour tints the type label.
+    readonly property real typeLabelTint: 0.45
+    readonly property color typeLabelTintColor: Qt.alpha(categoryColor, categoryColor.a * typeLabelTint)
+    readonly property color typeLabelColor: Qt.tint(Theme.var.textLabel, typeLabelTintColor)
+
     property color fillColor: Theme.node.bodyColor
     property color borderColor: Theme.node.borderColor
 
@@ -173,10 +181,10 @@ Item {
         }
 
         VectorImage {
-            width: 14
-            height: 14
+            width: 18
+            height: 18
             anchors.verticalCenter: parent.verticalCenter
-            x: 8
+            x: 5
             preferredRendererType: VectorImage.CurveRenderer
             fillMode: VectorImage.PreserveAspectFit
             source: root.iconUrl
@@ -190,7 +198,7 @@ Item {
             Text {
                 width: parent.width
                 text: root.typeLabel
-                color: Theme.var.textLabel
+                color: root.typeLabelColor
                 font.pointSize: 3.5
                 elide: Text.ElideRight
             }

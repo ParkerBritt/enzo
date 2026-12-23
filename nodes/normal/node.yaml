@@ -15,6 +15,7 @@ implementation:
   constructor: normal
 
 icon: icon.svg
+color: "#facc15" # Attribute
 
 parameters:
   - name: attachTo

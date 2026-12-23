@@ -13,6 +13,7 @@ implementation:
   constructor: sphere
 
 icon: icon.svg
+color: "#4ade80" # Create
 
 parameters:
   - name: placement_divider
